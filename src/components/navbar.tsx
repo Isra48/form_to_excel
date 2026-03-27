@@ -1,15 +1,3 @@
-import ThemeToggle from "./ThemeToggle";
+const Navbar = () => null;
 
-
-const Navbar = () => {
-  return (
-    <div>
-         <header className=" p-4 text-right border-r-8">
-       
-        <ThemeToggle />
-      </header>
-    </div>
-  )
-}
-
-export default Navbar
+export default Navbar;

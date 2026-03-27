@@ -1,0 +1,166 @@
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.card {
+  width: min(920px, 100%);
+  min-height: min(95dvh, 820px);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.85rem;
+}
+
+.step-content {
+  overflow: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  label,
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  input,
+  select {
+    min-height: 2.25rem;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+  }
+}
+
+.date-group {
+  grid-column: 1 / -1;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  &__inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.field-error {
+  color: #b91c1c;
+}
+
+.stepper-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__track {
+    flex: 1;
+    background: #e5e7eb;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  &__value {
+    height: 100%;
+    background: #2563eb;
+    transition: width 0.2s ease;
+  }
+}
+
+.step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  &__buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  button {
+    min-width: 100px;
+    min-height: 2.25rem;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.submit-error {
+  padding: 0.75rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+}
+
+.thank-you-view {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  height: 100%;
+  gap: 0.75rem;
+
+  button {
+    min-height: 2.25rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .date-group__inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .step-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

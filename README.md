@@ -1,50 +1,94 @@
-# React + TypeScript + Vite
+# Formulario Multi-Step (Vite + React + SCSS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación de formulario multi-step (3 pasos + vista de gracias en el mismo flujo), con validación por paso, progress bar, envío modular a Google Apps Script y manejo robusto de errores (incluyendo omisión de error visible para casos CORS-like).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 20+
+- npm 10+
 
-## Expanding the ESLint configuration
+## Variables de entorno
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+Crea un archivo `.env` en la raíz:
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+VITE_GOOGLE_APPS_SCRIPT_URL="https://script.google.com/macros/s/TU_ID/exec"
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Ejecutar en local
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+```bash
+npm install
+npm run dev
+```
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
+Build de producción:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Estructura principal
+
+```txt
+src/
+  components/
+    FormStepFields.tsx
+    InlineFieldError.tsx
+    StepPaginationControls.tsx
+    StepperProgressBar.tsx
+    ThankYouStepView.tsx
+  hooks/
+    useMultiStepForm.ts
+  services/
+    googleSheetsService.ts
+  styles/
+    globals.scss
+  utils/
+    errorHandling.ts
+    validators.ts
+  App.tsx
+  main.tsx
+```
+
+## Ejemplo de payload enviado
+
+```json
+{
+  "submittedAt": "2026-03-27T04:00:00.000Z",
+  "step1": {
+    "nombres": "Ana María",
+    "email": "ana@email.com",
+    "apellidoPaterno": "López",
+    "apellidoMaterno": "Hernández",
+    "nacimientoDia": "12",
+    "nacimientoMes": "8",
+    "nacimientoAnio": "1995",
+    "genero": "femenino",
+    "telefonoMovil": "5512345678"
   },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
+  "step2": {
+    "nombres": "Ana María",
+    "email": "ana+2@email.com",
+    "apellidoPaterno": "López",
+    "apellidoMaterno": "Hernández",
+    "nacimientoDia": "10",
+    "nacimientoMes": "3",
+    "nacimientoAnio": "1996",
+    "genero": "femenino",
+    "telefonoMovil": "5512345678"
   },
-})
+  "step3": {
+    "nombres": "Ana María",
+    "email": "ana+3@email.com",
+    "apellidoPaterno": "López",
+    "apellidoMaterno": "Hernández",
+    "nacimientoDia": "4",
+    "nacimientoMes": "1",
+    "nacimientoAnio": "1997",
+    "genero": "femenino",
+    "telefonoMovil": "5512345678"
+  }
+}
 ```
